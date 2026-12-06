@@ -12,6 +12,7 @@
     color: #ede4d5;
     font-family: 'Georgia', serif;
     min-height: 100vh;
+    overflow-x: clip;
   }
 
   /* Warm vignette overlay on the whole page */
@@ -76,7 +77,7 @@
   .shelf {
     display: flex;
     justify-content: center;
-    gap: 80px;
+    gap: 40px;
     position: relative;
     padding-bottom: 0;
     /* Covers sit above the shelf surface */
@@ -208,12 +209,15 @@
     transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
   }
 
-  /* Leaning angles — first cover leans left, second leans right */
+  /* Leaning angles — alternate left and right along the shelf */
   .comic-slot:nth-child(1) .comic-cover {
     transform: rotate(-3deg);
   }
   .comic-slot:nth-child(2) .comic-cover {
     transform: rotate(2.5deg);
+  }
+  .comic-slot:nth-child(3) .comic-cover {
+    transform: rotate(-2deg);
   }
 
   /* Hover: spotlight + pop up */
@@ -232,6 +236,14 @@
 
   .comic-slot:nth-child(2):hover .comic-cover {
     transform: rotate(1deg) translateY(-14px);
+    box-shadow:
+      6px 10px 28px rgba(0,0,0,0.8),
+      0 0 40px rgba(255,200,100,0.2);
+    filter: brightness(1.1);
+  }
+
+  .comic-slot:nth-child(3):hover .comic-cover {
+    transform: rotate(-1deg) translateY(-14px);
     box-shadow:
       6px 10px 28px rgba(0,0,0,0.8),
       0 0 40px rgba(255,200,100,0.2);
@@ -337,12 +349,18 @@
   }
 
   /* Responsive */
-  @media (max-width: 600px) {
-    .shelf { gap: 30px; }
-    .shelf-alcove { padding: 30px 20px 0; }
+  @media (max-width: 860px) {
+    .shelf { gap: 24px; }
+    .comic-cover { height: 240px; }
     .shelf-surface, .shelf-front { margin: 0 -20px; }
-    .comic-cover { height: 220px; }
-    .comic-label { font-size: 12px; }
+  }
+
+  @media (max-width: 600px) {
+    .shelf { gap: 10px; }
+    .shelf-alcove { padding: 30px 16px 0; }
+    .shelf-surface, .shelf-front { margin: 0 -16px; }
+    .comic-cover { height: clamp(88px, 30vw, 150px); }
+    .comic-label { font-size: 11px; max-width: 100%; }
     .reader-page-container { padding: 50px 10px 30px; }
     .reader-nav { font-size: 32px; padding: 12px; }
     .shelf-front::before { left: 20px; }
@@ -370,6 +388,12 @@
           <img class="comic-cover" src="issue_02/issue_02_cover.jpg" alt="Issue #2 Cover">
         </div>
         <div class="comic-label">Issue #2 &mdash; Frozen Assets</div>
+      </div>
+      <div class="comic-slot" data-issue="2" role="button" tabindex="0" aria-label="Read Issue #3 — The 5 AM Odyssey">
+        <div class="comic-cover-wrapper">
+          <img class="comic-cover" src="Issue_03/issue_03_cover.png" alt="Issue #3 Cover">
+        </div>
+        <div class="comic-label">Issue #3 &mdash; The 5 AM Odyssey</div>
       </div>
     </div>
     <div class="shelf-surface"></div>
@@ -406,6 +430,15 @@
         'issue_02/issue_02_page_01.jpg',
         'issue_02/issue_02_page_02.jpeg',
         'issue_02/issue_02_page_03.jpg'
+      ]
+    },
+    {
+      title: 'Issue #3 — The 5 AM Odyssey',
+      pages: [
+        'Issue_03/issue_03_cover.png',
+        'Issue_03/issue_03_page_01.png',
+        'Issue_03/issue_03_page_02.png',
+        'Issue_03/issue_03_page_03.png'
       ]
     }
   ];
