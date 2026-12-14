@@ -54,13 +54,16 @@
     box-shadow: 0 4px 20px rgba(0,0,0,0.5);
   }
 
-  /* Shelf area */
+  /* Shelf area — two comics per wooden shelf */
   .shelf-container {
     max-width: 900px;
     margin: 50px auto 100px;
     padding: 0 20px;
     position: relative;
     z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 70px;
   }
 
   /* Back wall alcove behind the shelf */
@@ -75,13 +78,14 @@
   }
 
   .shelf {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    column-gap: 32px;
     position: relative;
     padding-bottom: 0;
     /* Covers sit above the shelf surface */
-    align-items: flex-end;
+    align-items: end;
   }
 
   /* Wooden shelf — top surface */
@@ -209,15 +213,12 @@
     transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
   }
 
-  /* Leaning angles — alternate left and right along the shelf */
-  .comic-slot:nth-child(1) .comic-cover {
+  /* Leaning angles — left book tilts left, right book tilts right */
+  .comic-slot:nth-child(odd) .comic-cover {
     transform: rotate(-3deg);
   }
-  .comic-slot:nth-child(2) .comic-cover {
+  .comic-slot:nth-child(even) .comic-cover {
     transform: rotate(2.5deg);
-  }
-  .comic-slot:nth-child(3) .comic-cover {
-    transform: rotate(-2deg);
   }
 
   /* Hover: spotlight + pop up */
@@ -226,7 +227,7 @@
     animation: spotlight-pulse 3s ease-in-out infinite;
   }
 
-  .comic-slot:nth-child(1):hover .comic-cover {
+  .comic-slot:nth-child(odd):hover .comic-cover {
     transform: rotate(-1.5deg) translateY(-14px);
     box-shadow:
       6px 10px 28px rgba(0,0,0,0.8),
@@ -234,16 +235,8 @@
     filter: brightness(1.1);
   }
 
-  .comic-slot:nth-child(2):hover .comic-cover {
+  .comic-slot:nth-child(even):hover .comic-cover {
     transform: rotate(1deg) translateY(-14px);
-    box-shadow:
-      6px 10px 28px rgba(0,0,0,0.8),
-      0 0 40px rgba(255,200,100,0.2);
-    filter: brightness(1.1);
-  }
-
-  .comic-slot:nth-child(3):hover .comic-cover {
-    transform: rotate(-1deg) translateY(-14px);
     box-shadow:
       6px 10px 28px rgba(0,0,0,0.8),
       0 0 40px rgba(255,200,100,0.2);
@@ -350,16 +343,18 @@
 
   /* Responsive */
   @media (max-width: 860px) {
-    .shelf { gap: 24px; }
+    .shelf-container { gap: 48px; }
+    .shelf { column-gap: 20px; }
     .comic-cover { height: 240px; }
     .shelf-surface, .shelf-front { margin: 0 -20px; }
   }
 
   @media (max-width: 600px) {
-    .shelf { gap: 10px; }
+    .shelf-container { gap: 36px; }
+    .shelf { column-gap: 12px; }
     .shelf-alcove { padding: 30px 16px 0; }
     .shelf-surface, .shelf-front { margin: 0 -16px; }
-    .comic-cover { height: clamp(88px, 30vw, 150px); }
+    .comic-cover { height: clamp(140px, 38vw, 200px); }
     .comic-label { font-size: 11px; max-width: 100%; }
     .reader-page-container { padding: 50px 10px 30px; }
     .reader-nav { font-size: 32px; padding: 12px; }
@@ -375,30 +370,46 @@
 </div>
 
 <div class="shelf-container">
-  <div class="shelf-alcove">
-    <div class="shelf">
-      <div class="comic-slot" data-issue="0" role="button" tabindex="0" aria-label="Read Issue #1 — Mitch Free Solos">
-        <div class="comic-cover-wrapper">
-          <img class="comic-cover" src="Issue_01/issue_01_cover.JPG" alt="Issue #1 Cover">
+  <div class="shelf-unit">
+    <div class="shelf-alcove">
+      <div class="shelf">
+        <div class="comic-slot" data-issue="0" role="button" tabindex="0" aria-label="Read Issue #1 — Mitch Free Solos">
+          <div class="comic-cover-wrapper">
+            <img class="comic-cover" src="Issue_01/issue_01_cover.JPG" alt="Issue #1 Cover">
+          </div>
+          <div class="comic-label">Issue #1 &mdash; Mitch Free Solos</div>
         </div>
-        <div class="comic-label">Issue #1 &mdash; Mitch Free Solos</div>
-      </div>
-      <div class="comic-slot" data-issue="1" role="button" tabindex="0" aria-label="Read Issue #2 — Frozen Assets">
-        <div class="comic-cover-wrapper">
-          <img class="comic-cover" src="issue_02/issue_02_cover.jpg" alt="Issue #2 Cover">
+        <div class="comic-slot" data-issue="1" role="button" tabindex="0" aria-label="Read Issue #2 — Frozen Assets">
+          <div class="comic-cover-wrapper">
+            <img class="comic-cover" src="issue_02/issue_02_cover.jpg" alt="Issue #2 Cover">
+          </div>
+          <div class="comic-label">Issue #2 &mdash; Frozen Assets</div>
         </div>
-        <div class="comic-label">Issue #2 &mdash; Frozen Assets</div>
       </div>
-      <div class="comic-slot" data-issue="2" role="button" tabindex="0" aria-label="Read Issue #3 — The 5 AM Odyssey">
-        <div class="comic-cover-wrapper">
-          <img class="comic-cover" src="Issue_03/issue_03_cover.png" alt="Issue #3 Cover">
-        </div>
-        <div class="comic-label">Issue #3 &mdash; The 5 AM Odyssey</div>
-      </div>
+      <div class="shelf-surface"></div>
     </div>
-    <div class="shelf-surface"></div>
+    <div class="shelf-front"></div>
   </div>
-  <div class="shelf-front"></div>
+  <div class="shelf-unit">
+    <div class="shelf-alcove">
+      <div class="shelf">
+        <div class="comic-slot" data-issue="2" role="button" tabindex="0" aria-label="Read Issue #3 — The 5 AM Odyssey">
+          <div class="comic-cover-wrapper">
+            <img class="comic-cover" src="Issue_03/issue_03_cover.png" alt="Issue #3 Cover">
+          </div>
+          <div class="comic-label">Issue #3 &mdash; The 5 AM Odyssey</div>
+        </div>
+        <div class="comic-slot" data-issue="3" role="button" tabindex="0" aria-label="Read Issue #4 — The Interim King">
+          <div class="comic-cover-wrapper">
+            <img class="comic-cover" src="Issue_04/issue_04_cover.jpeg" alt="Issue #4 Cover">
+          </div>
+          <div class="comic-label">Issue #4 &mdash; The Interim King</div>
+        </div>
+      </div>
+      <div class="shelf-surface"></div>
+    </div>
+    <div class="shelf-front"></div>
+  </div>
 </div>
 
 <div class="reader-overlay" id="reader">
@@ -439,6 +450,22 @@
         'Issue_03/issue_03_page_01.png',
         'Issue_03/issue_03_page_02.png',
         'Issue_03/issue_03_page_03.png'
+      ]
+    },
+    {
+      title: 'Issue #4 — The Interim King',
+      pages: [
+        'Issue_04/issue_04_cover.jpeg',
+        'Issue_04/issue_04_page_01.jpeg',
+        'Issue_04/issue_04_page_02.jpeg',
+        'Issue_04/issue_04_page_03.jpeg',
+        'Issue_04/issue_04_page_04.jpeg',
+        'Issue_04/issue_04_page_05.jpeg',
+        'Issue_04/issue_04_page_06.jpeg',
+        'Issue_04/issue_04_page_07.jpeg',
+        'Issue_04/issue_04_page_08.jpeg',
+        'Issue_04/issue_04_page_09.jpeg',
+        'Issue_04/issue_04_page_10.jpeg'
       ]
     }
   ];
